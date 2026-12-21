@@ -36,6 +36,11 @@
       if (!href || href.startsWith('#') || link === languageToggle) return;
       try {
         const destination = new URL(href, window.location.href);
+        if (link.getAttribute('data-search-link') !== null) {
+          destination.searchParams.set('lang', language);
+          link.setAttribute('href', destination.href);
+          return;
+        }
         if (destination.origin !== window.location.origin || !/^https?:$/.test(destination.protocol)) return;
         const basePath = destination.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
         if (['/', '/index.html', '/about.html', '/pricing.html', '/privacy.html'].includes(basePath)) {

@@ -1262,3 +1262,64 @@ details p {
     transition: none !important;
   }
 }
+
+/* The web CTA is published only when the shared app is available. */
+.search-entry:not([hidden]) p {
+  margin: 24px auto;
+  max-width: 630px;
+  text-wrap: balance;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+}
+.hero-copy:has(.search-entry:not([hidden])) > h1,
+.hero-copy:has(.search-entry:not([hidden])) > .hero-intro,
+.search-entry:not([hidden]) ~ .download-note {
+  display: none;
+}
+.hero-copy:has(.search-entry:not([hidden])) {
+  color: #231f43;
+  padding-bottom: 25px;
+}
+.search-entry .download {
+  background: #d81b52;
+  margin-bottom: 10px;
+}
+.search-entry .download:hover {
+  background: #ac1241;
+}
+.search-cities {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.search-cities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #c5c0d8;
+  border-radius: 30px;
+  font-weight: 600;
+}
+.search-cities a:hover,
+.search-cities a:focus-visible {
+  border-color: #231f43;
+  background: #e0fbf2;
+}
+@media (max-width: 600px) {
+  .search-cities { justify-content: start; gap: 6px; }
+  .search-cities a { font-size: 14px; padding-inline: 10px; }
+}
+.hero-copy .search-entry:not([hidden]) + .download {
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  padding: 10px 15px;
+  min-height: 46px;
+}
+.hero-copy .search-entry:not([hidden]) + .download svg {
+  width: 16px;
+  height: 20px;
+}
