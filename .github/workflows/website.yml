@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   website:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 ships Chromium dependencies for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +24,8 @@ jobs:
       - name: Check packaged pages in the browser
         run: |
           python3 -m http.server 4187 --bind 127.0.0.1 --directory dist > /tmp/site.log 2>&1 &
+          npm run test:browser
+          NESTD_WEB_URL=https://app.example.invalid npm run build
           npm run test:browser
       - uses: actions/upload-artifact@v4
         if: always()

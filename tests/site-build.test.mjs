@@ -30,6 +30,8 @@ test('web search uses the configured origin and preserves the page language', ()
     assert.throws(() => build('http://example.invalid'));
     build('https://app.example.invalid');
     for (const [file, lang] of [['index.html','nl'],['en/index.html','en']]) {
+      assert.equal(page(file).match(/<h1\b/g)?.length, 1);
+      assert.ok(page(file).includes(lang==='nl'?'>Waar wil je wonen?</h1>':'>Where do you want to live?</h1>'));
       assert.ok(page(file).includes('href="https://app.example.invalid/welcome?lang=' + lang + '"'));
       assert.ok(page(file).includes('href="https://app.example.invalid/welcome?lang=' + lang + '&amp;city=Utrecht"'));
       assert.doesNotMatch(page(file), /class="search-entry" hidden/);

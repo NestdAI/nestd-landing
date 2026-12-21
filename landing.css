@@ -1271,7 +1271,6 @@ details p {
   font-size: clamp(16px, 2vw, 19px);
   line-height: 1.5;
 }
-.hero-copy:has(.search-entry:not([hidden])) > h1,
 .hero-copy:has(.search-entry:not([hidden])) > .hero-intro,
 .search-entry:not([hidden]) ~ .download-note {
   display: none;

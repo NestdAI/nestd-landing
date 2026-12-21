@@ -21,7 +21,10 @@ if (process.env.NESTD_WEB_URL) {
     const target = path.join(output, file);
     const page = fs.readFileSync(target, 'utf8');
     const href = new URL('/welcome?lang=' + lang, origin);
+    const nl = 'Waar wil je wonen?';
+    const en = 'Where do you want to live?';
     const result = page
+      .replace(/<h1>[\s\S]*?<\/h1>/, `<h1 data-nl="${nl}" data-en="${en}">${lang === 'nl' ? nl : en}</h1>`)
       .replace(/class="search-entry" hidden(?:="")?/, 'class="search-entry"')
       .replace(/data-search-link="([a-zA-Z]+)"/g, (attr, city) => {
         const url = new URL(href);
